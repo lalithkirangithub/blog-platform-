@@ -1,0 +1,18 @@
+const express = require('express');
+const cors = require('cors');
+const dotenv = require('dotenv');
+const { sequelize } = require('./config/database');
+dotenv.config();
+const app = express();
+app.use(cors()); app.use(express.json());
+app.use('/api/auth', require('./routes/auth'));
+app.use('/api/posts', require('./routes/posts'));
+app.use('/api/comments', require('./routes/comments'));
+app.use('/api/users', require('./routes/users'));
+app.use('/api/ai', require('./routes/ai'));
+app.use('/api/admin', require('./routes/admin'));
+app.use('/api/search', require('./routes/search'));
+app.get('/', (req, res) => res.json({ message: 'Inkwell API Running' }));
+const PORT = process.env.PORT || 5000;
+sequelize.sync({ alter: true }).then(() => { console.log('DB connected'); app.listen(PORT, () => console.log('Server on port ' + PORT)); }).catch(err => console.error('DB Error:', err));
+module.exports = app;
